@@ -1,0 +1,23 @@
+<section class="panel-formulario">
+  <p class="etiqueta">CAMBIO PARCIAL</p>
+  <h1><%= titulo %></h1>
+
+  <p>Reserva <strong><%= id %></strong>. Solo se modifica el estado: el ID y los otros seis campos se conservan.</p>
+
+  <% if (error) { %>
+  <p class="errores" role="alert"><%= error %></p>
+  <% } %>
+
+  <form action="/reservas/<%= id %>/estado" method="post" class="formulario">
+    <label for="estado">Estado</label>
+    <select id="estado" name="estado" required>
+      <option value="">Elegí una opción</option>
+      <% estadosPermitidos.forEach(opcion => { %>
+      <option value="<%= opcion %>" <%= valores.estado === opcion ? "selected" : "" %>><%= opcion.charAt(0).toUpperCase() + opcion.slice(1) %></option>
+      <% }); %>
+    </select>
+
+    <button type="submit">Guardar estado</button>
+    <a href="/reservas/<%= id %>">Cancelar y volver al detalle</a>
+  </form>
+</section>
